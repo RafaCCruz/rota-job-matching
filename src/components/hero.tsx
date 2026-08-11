@@ -73,10 +73,10 @@ export default function Hero() {
       <HeroSpotlight image="/images/bg-map-route.jpg" />
 
       {/* Título */}
-      <div className="absolute inset-x-0 top-[22%] z-50 flex flex-col items-center px-6 text-center">
+      <div className="pointer-events-none absolute inset-x-0 top-[22%] z-50 flex flex-col items-center px-6 text-center">
         <h1 className="text-5xl text-white md:text-7xl">
-          <span className="font-playfair hero-reveal block italic" style={{ animationDelay: "0.25s" }}>Sua próxima</span>
-          <span className="font-playfair hero-reveal block italic" style={{ animationDelay: "0.42s" }}>rota começa aqui</span>
+          <span className="font-playfair hero-reveal hero-anim block italic" style={{ animationDelay: "0.25s" }}>Sua próxima</span>
+          <span className="hero-reveal hero-anim block" style={{ animationDelay: "0.42s" }}>rota começa aqui</span>
         </h1>
       </div>
 
