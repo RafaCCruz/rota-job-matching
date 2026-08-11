@@ -1,0 +1,162 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { fetchAndStoreJobsAction, getUserJobs, JobWithMatch } from "@/lib/jobs/actions";
+
+function formatSalary(job: JobWithMatch): string {
+  const { salary_min, salary_max, currency } = job;
+  if (salary_min == null && salary_max == null) return "Salário não informado";
+  const usd = currency === "USD" ? "US$" : "R$";
+  const fmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+  if (salary_min != null && salary_max != null) {
+    if (salary_min === salary_max) return `${usd} ${fmt.format(salary_min)}`;
+    return `${usd} ${fmt.format(salary_min)} – ${fmt.format(salary_max)}`;
+  }
+  const value = salary_min ?? salary_max;
+  return value != null ? `${usd} ${fmt.format(value)}` : "Salário não informado";
+}
+
+function formatPublishedAt(publishedAt: string | null): string {
+  if (!publishedAt) return "";
+  const days = Math.floor((Date.now() - new Date(publishedAt).getTime()) / 86_400_000);
+  if (days <= 0) return "Hoje";
+  if (days === 1) return "Ontem";
+  return `há ${days} dias`;
+}
+
+function SalaryBadge({ job }: { job: JobWithMatch }) {
+  const match = job.job_matches && job.job_matches.length > 0 ? job.job_matches[0] : null;
+  if (!match) {
+    return <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 font-mono-brand text-xs text-gray-400">Sem score ainda</span>;
+  }
+  return (
+    <span className="rounded-full bg-[#0b1220] px-3 py-1 font-mono-brand text-xs font-medium text-[#c9932e]">
+      {match.score}% match
+    </span>
+  );
+}
+
+function JobRow({ job }: { job: JobWithMatch }) {
+  const match = job.job_matches && job.job_matches.length > 0 ? job.job_matches[0] : null;
+  const missingSkills = match?.missing_skills ?? [];
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="font-playfair text-lg font-semibold italic text-[#0b1220]">{job.title}</h3>
+          <p className="mt-1 text-sm text-gray-600">
+            {job.company ?? "Empresa não informada"}
+            {job.location ? ` · ${job.location}` : ""}
+          </p>
+        </div>
+        <SalaryBadge job={job} />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+        {job.work_type ? <span className="rounded-full bg-gray-100 px-2.5 py-0.5">{job.work_type}</span> : null}
+        <span>{formatSalary(job)}</span>
+        {formatPublishedAt(job.published_at) ? (
+          <span className="text-gray-400">· {formatPublishedAt(job.published_at)}</span>
+        ) : null}
+        {missingSkills.length > 0 ? (
+          <span className="text-gray-400">· faltam {missingSkills.length} {missingSkills.length > 1 ? "habilidades" : "habilidade"}</span>
+        ) : null}
+      </div>
+      {job.description ? (
+        <p className="mt-3 line-clamp-2 max-h-10 overflow-hidden text-sm text-gray-500">{job.description}</p>
+      ) : null}
+      <div className="mt-4 flex items-center gap-2">
+        <a
+          href={job.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-lg bg-[#0b1220] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d2942]"
+        >
+          Ver vaga
+        </a>
+        {/* Ligados na Task 11 */}
+        <button type="button" disabled className="cursor-not-allowed rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-400">
+          Salvar
+        </button>
+        <button type="button" disabled className="cursor-not-allowed rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-400">
+          Marcar como candidatura
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function JobsPage() {
+  const [jobs, setJobs] = useState<JobWithMatch[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSearching(true);
+    setMessage(null);
+    setError(null);
+    const formData = new FormData(event.currentTarget);
+    try {
+      const result = await fetchAndStoreJobsAction(formData);
+      if (!result.ok) {
+        setError(result.error ?? "Erro ao buscar vagas.");
+      } else {
+        setMessage(`${result.count} vaga${result.count === 1 ? "" : "s"} encontrada${result.count === 1 ? "" : "s"}`);
+        setJobs(await getUserJobs());
+      }
+    } catch {
+      setError("Erro ao buscar vagas. Tente novamente.");
+    } finally {
+      setSearching(false);
+    }
+  }
+
+  return (
+    <div>
+      <h1 className="font-playfair text-3xl font-semibold italic text-[#0b1220]">Vagas</h1>
+      <p className="mt-1 text-sm text-gray-500">Busque e salve oportunidades — o score de aderência chega em breve.</p>
+
+      <form onSubmit={handleSubmit} className="mt-6 flex flex-wrap items-end gap-3">
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
+          Cargo
+          <input
+            type="text"
+            name="what"
+            placeholder="Ex: desenvolvedor, designer"
+            className="w-56 rounded-lg border border-gray-300 px-3 py-2 text-sm text-[#0b1220] outline-none focus:border-[#c9932e]"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
+          Cidade
+          <input
+            type="text"
+            name="where"
+            placeholder="Ex: São Paulo, remoto"
+            className="w-44 rounded-lg border border-gray-300 px-3 py-2 text-sm text-[#0b1220] outline-none focus:border-[#c9932e]"
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={searching}
+          className="rounded-lg bg-[#c9932e] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#b07d22] disabled:opacity-50"
+        >
+          {searching ? "Buscando..." : "Buscar vagas"}
+        </button>
+      </form>
+
+      {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+      {message ? <p className="mt-4 text-sm font-medium text-[#c9932e]">{message}</p> : null}
+
+      <div className="mt-6 space-y-4">
+        {jobs.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-400">
+            Nenhuma vaga ainda. Busque cargo e cidade para começar.
+          </div>
+        ) : (
+          jobs.map((job) => <JobRow key={job.id} job={job} />)
+        )}
+      </div>
+    </div>
+  );
+}
