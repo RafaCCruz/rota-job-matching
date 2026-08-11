@@ -21,3 +21,5 @@ supabase/.branches/
 # Misc
 *.log
 .DS_Store
+
+tsconfig.tsbuildinfo
