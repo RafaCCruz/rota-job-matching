@@ -27,7 +27,7 @@ const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide tex
 
 export default function ProfileForm({ initial, aiProfile }: { initial: ProfileInitial; aiProfile: AiProfile | null }) {
   const [form, setForm] = useState(initial);
-  const [message, setMessage] = useState<{ error?: string; ok?: string }>({});
+  const [message, setMessage] = useState<{ error?: string; ok?: string; notice?: string }>({});
   const [saving, setSaving] = useState(false);
   const [chips, setChips] = useState<Record<ChipKey, string[]>>(() => {
     const base: Record<ChipKey, string[]> = { technical_skills: [], soft_skills: [], languages: [] };
@@ -61,7 +61,7 @@ export default function ProfileForm({ initial, aiProfile }: { initial: ProfileIn
     for (const g of AI_GROUPS) data.set(g.key, JSON.stringify(chips[g.key]));
     const result = await updateProfileAction(data);
     if (result?.error) setMessage({ error: result.error });
-    else setMessage({ ok: "Perfil salvo com sucesso." });
+    else setMessage({ ok: "Perfil salvo com sucesso.", notice: result.notice });
     setSaving(false);
   }
 
@@ -142,6 +142,7 @@ export default function ProfileForm({ initial, aiProfile }: { initial: ProfileIn
 
       {message.error && <p className="text-sm text-red-600">{message.error}</p>}
       {message.ok && <p className="text-sm text-green-600">{message.ok}</p>}
+      {message.notice && <p className="rounded-xl border border-[#c9932e]/40 bg-[#f5ead0] px-4 py-3 text-sm text-[#7a5c14]">{message.notice}</p>}
       <button type="submit" disabled={saving} className="rounded-full bg-[#c9932e] px-8 py-2.5 text-white transition-colors hover:bg-[#b07d22] disabled:opacity-50">
         {saving ? "Salvando..." : "Salvar perfil"}
       </button>

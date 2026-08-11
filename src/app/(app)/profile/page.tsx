@@ -3,8 +3,6 @@ import { createServerClientSupabase } from "@/lib/supabase/server";
 import ProfileForm, { type AiProfile } from "@/components/profile-form";
 import type { ProfileInitial } from "@/lib/profile-actions";
 
-const EMPTY: ProfileInitial = { full_name: "", location: "", desired_role: "", area: "", level: "", salary_expectation: "", work_type: "" };
-
 function pickProfile(initial: ProfileInitial, ai: AiProfile | null): ProfileInitial {
   if (!ai) return initial;
   return {
