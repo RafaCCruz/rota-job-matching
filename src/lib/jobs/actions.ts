@@ -37,7 +37,7 @@ export interface JobWithMatch {
   url: string;
   published_at: string | null;
   description: string | null;
-  job_matches: Array<{ score: number; breakdown: Record<string, unknown>; has_skills: string[]; missing_skills: string[]; suggestions: string[] }>;
+  job_matches: Array<{ score: number; breakdown: Record<string, number>; has_skills: string[]; missing_skills: string[]; suggestions: Array<{ text: string; impact: string }> }>;
 }
 
 export async function getUserJobs() {
