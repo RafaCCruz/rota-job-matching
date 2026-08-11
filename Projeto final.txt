@@ -1,0 +1,824 @@
+PROJETO — PLATAFORMA INTELIGENTE DE BUSCA E MATCHING DE VAGAS
+(Versão genérica para qualquer área/cargo — Stack 100% gratuita)
+
+OBJETIVO DO SISTEMA
+
+Criar uma plataforma web de automação de busca de empregos que permita ao usuário anexar seu currículo e receber vagas compatíveis com seu perfil profissional.
+
+O sistema deverá funcionar para QUALQUER área, cargo, senioridade ou setor (tecnologia, saúde, administrativo, engenharia, vendas, educação, etc.) — nada no fluxo, nos prompts de IA ou no banco de dados deve ser fixado a uma vaga/área específica. Toda categorização (cargo, tecnologias/competências, nível) deve ser extraída dinamicamente do currículo e da vaga, e não vir de uma lista fechada pré-definida no código.
+
+O sistema deverá utilizar Inteligência Artificial para analisar o currículo, identificar competências, experiências, formação e objetivos profissionais, buscar vagas e calcular o nível de compatibilidade de cada oportunidade.
+
+Além de encontrar vagas, o sistema deverá aprender com o histórico de candidaturas do usuário para melhorar progressivamente as recomendações.
+
+IMPORTANTE — CUSTO ZERO
+Todo o projeto deve ser construído e operado usando apenas serviços com camada gratuita permanente (free tier), sem necessidade de cartão de crédito para uso básico, e sem dependências pagas obrigatórias. Sempre que uma escolha técnica tiver uma alternativa gratuita e uma paga, priorizar a gratuita e deixar a paga apenas como "possível upgrade futuro" comentado no código/documentação.
+
+==================================================
+TELA INICIAL
+==================================================
+
+O sistema deverá apresentar:
+
+- Explicação clara do que a plataforma faz.
+- Principais funcionalidades.
+- Benefícios para o candidato.
+- Como funciona o processo.
+- Demonstração visual do score de compatibilidade.
+- Botão para criar conta.
+- Botão para fazer login.
+
+A interface deverá ser moderna, profissional, rápida, responsiva e intuitiva.
+
+==================================================
+1. LOGIN E CONTA
+==================================================
+
+O sistema deverá possuir:
+
+- Cadastro com e-mail e senha.
+- Login com e-mail e senha válidos.
+- Confirmação de e-mail.
+- Recuperação de senha.
+- Logout.
+- Gerenciamento de sessão.
+- Proteção das informações pessoais do usuário.
+
+Opcionalmente, futuramente:
+
+- Login com Google.
+- Login com GitHub.
+
+==================================================
+2. PERFIL PROFISSIONAL
+==================================================
+
+Após o cadastro, o usuário deverá possuir um perfil profissional, aplicável a qualquer área de atuação (não apenas tecnologia).
+
+Informações:
+
+- Nome.
+- Localização.
+- Cargo desejado.
+- Área/setor de atuação.
+- Nível profissional.
+- Formação.
+- Experiências.
+- Competências técnicas (dinâmicas, conforme a área: tecnologias, ferramentas, ou equivalentes de outras profissões — ex.: normas técnicas, softwares específicos, licenças, equipamentos).
+- Soft skills.
+- Projetos.
+- Certificações.
+- Idiomas.
+- Pretensão salarial.
+- Tipo de trabalho desejado (remoto/híbrido/presencial, CLT/PJ/estágio/freelancer).
+
+O usuário poderá editar essas informações manualmente.
+
+A IA também deverá conseguir preencher e atualizar o perfil automaticamente a partir do currículo, adaptando os campos exibidos conforme a área identificada (ex.: "Linguagens de programação" só aparece se for perfil de TI; para outras áreas, o campo se adapta para "Ferramentas/Softwares" ou "Habilidades técnicas específicas").
+
+==================================================
+3. ANEXO DO CURRÍCULO
+==================================================
+
+O sistema deverá permitir anexar:
+
+- PDF.
+- DOCX.
+
+O usuário deverá conseguir:
+
+- Enviar currículo.
+- Substituir currículo.
+- Visualizar informações extraídas.
+- Excluir currículo.
+- Manter versões anteriores, se desejado.
+
+O sistema deverá extrair automaticamente o conteúdo do currículo.
+
+==================================================
+4. ANÁLISE INTELIGENTE DO CURRÍCULO
+==================================================
+
+A IA deverá analisar o currículo inteiro, de forma genérica para qualquer profissão.
+
+Deverá identificar:
+
+- Formação acadêmica.
+- Experiência profissional.
+- Cargo atual/anterior.
+- Nível profissional.
+- Competências técnicas específicas da área (tecnologias, ferramentas, normas, métodos, equipamentos, softwares, etc., conforme o que aparecer no currículo).
+- Metodologias.
+- Projetos.
+- Certificações.
+- Idiomas.
+- Soft skills.
+- Áreas de atuação.
+
+O sistema deverá gerar um perfil profissional estruturado.
+
+Também deverá identificar:
+
+- Pontos fortes.
+- Pontos fracos.
+- Informações ausentes.
+- Competências que poderiam ser melhor descritas.
+- Palavras-chave importantes (relevantes para a área identificada).
+- Problemas que podem prejudicar o currículo em sistemas ATS.
+
+==================================================
+5. SCORE DO CURRÍCULO / ATS
+==================================================
+
+O sistema deverá apresentar um score geral do currículo.
+
+Exemplo:
+
+CURRÍCULO
+Score ATS: 82/100
+
+Detalhamento:
+
+- Palavras-chave: 80%
+- Estrutura: 90%
+- Experiência: 85%
+- Competências técnicas: 88%
+- Clareza: 82%
+- Compatibilidade com cargo desejado: 78%
+
+O sistema deverá explicar de maneira simples como melhorar o score.
+
+==================================================
+6. PROCURA AUTOMÁTICA DE VAGAS
+==================================================
+
+O sistema deverá buscar vagas de emprego com base no perfil e currículo do usuário, para qualquer área/cargo.
+
+As fontes deverão ser gratuitas, legais e respeitar os termos de cada plataforma, priorizando:
+
+- APIs públicas e gratuitas de vagas (ex.: APIs de agregadores que oferecem free tier).
+- Feeds RSS de portais de vagas.
+- Sites que permitam coleta pública (respeitando robots.txt).
+- Páginas públicas de empresas (ex.: seções de carreiras).
+
+O sistema não deverá depender de técnicas para burlar bloqueios ou proteções de plataformas, nem de serviços de scraping pagos.
+
+A busca deverá considerar:
+
+- Cargo.
+- Área de atuação.
+- Competências/tecnologias.
+- Experiência.
+- Formação.
+- Nível profissional.
+- Localização.
+- Modalidade.
+- Salário.
+
+==================================================
+7. MATCHING INTELIGENTE
+==================================================
+
+Cada vaga deverá receber um score de compatibilidade com o usuário, calculado de forma genérica (funciona igual para TI, saúde, administrativo, engenharia, etc.).
+
+Exemplo (ilustrativo — o sistema deve gerar isso dinamicamente para qualquer cargo):
+
+DESENVOLVEDOR BACKEND JÚNIOR
+
+Compatibilidade: 92%
+
+Detalhamento:
+
+- Conhecimentos técnicos: 95%
+- Experiência: 85%
+- Formação: 100%
+- Nível profissional: 100%
+- Localização: 100%
+- Requisitos obrigatórios: 90%
+
+O sistema deverá explicar o motivo do score.
+
+Deverá mostrar:
+
+VOCÊ POSSUI:
+(lista dinâmica de competências que o candidato já demonstra ter, conforme a vaga)
+
+VOCÊ NÃO POSSUI / NÃO FOI IDENTIFICADO:
+(lista dinâmica de requisitos da vaga que não aparecem no currículo)
+
+==================================================
+8. O QUE FALTA PARA AUMENTAR O SCORE
+==================================================
+
+Para cada vaga, o sistema deverá mostrar quais requisitos estão faltando.
+
+Exemplo:
+
+Score atual: 82%
+
+Para aumentar sua compatibilidade:
+
+1. Adicionar a competência X exigida na vaga.
+2. Demonstrar experiência com Y.
+3. Adicionar projeto/exemplo prático relacionado a Z.
+4. Melhorar a descrição da experiência em W.
+
+O sistema deverá estimar o impacto de cada melhoria no score (ex.: "Competência X → +5%").
+
+==================================================
+9. ADAPTAÇÃO DO CURRÍCULO PARA CADA VAGA
+==================================================
+
+Cada vaga deverá possuir uma opção:
+
+[ ADAPTAR CURRÍCULO ]
+
+A IA deverá adaptar o currículo especificamente para a vaga, independentemente da área.
+
+A adaptação poderá:
+
+- Melhorar o resumo profissional.
+- Destacar experiências relevantes.
+- Destacar projetos/realizações importantes.
+- Reorganizar competências.
+- Adicionar palavras-chave que já estejam presentes nas experiências do candidato.
+- Melhorar compatibilidade com ATS.
+- Melhorar clareza e objetividade.
+
+O sistema deverá evitar inventar experiências, conhecimentos ou qualificações que o usuário não possui.
+
+Deverá mostrar:
+
+Score ATS antes: 71%
+Score ATS depois: 94%
+
+O usuário deverá poder revisar e editar o currículo antes de baixar.
+
+Formatos de saída:
+
+- PDF.
+- DOCX.
+
+==================================================
+10. FILTRO INTELIGENTE DE VAGAS
+==================================================
+
+O usuário deverá poder filtrar:
+
+- Remoto.
+- Híbrido.
+- Presencial.
+- Distância máxima.
+- Cidade.
+- Estado.
+- País.
+- Salário mínimo.
+- Salário máximo.
+- Cargo.
+- Área/setor.
+- Nível.
+- Competência/tecnologia.
+- Empresa.
+- Tipo de contratação (CLT, PJ, estágio, freelancer, temporário).
+
+Para vagas presenciais ou híbridas, o sistema deverá considerar a localização do usuário.
+
+Exemplo:
+
+"Mostrar vagas em até 30 km."
+
+==================================================
+11. PROBABILIDADE DE AVANÇO
+==================================================
+
+Além do score de compatibilidade, o sistema deverá apresentar uma estimativa de potencial de avanço.
+
+Exemplo:
+
+Compatibilidade: 94%
+Potencial de avanço: ALTO
+
+Ou:
+
+Compatibilidade: 97%
+Potencial de avanço: MÉDIO
+
+O sistema deverá deixar claro que essa estimativa é uma previsão baseada nos dados disponíveis e não uma garantia de contratação.
+
+A previsão deverá considerar, quando houver dados suficientes:
+
+- Compatibilidade técnica.
+- Experiência.
+- Nível.
+- Histórico de candidaturas.
+- Resultado de candidaturas anteriores.
+- Características das vagas em que o usuário teve melhor desempenho.
+
+==================================================
+12. LISTA DE VAGAS
+==================================================
+
+Cada vaga deverá apresentar:
+
+- Cargo.
+- Empresa.
+- Localização.
+- Modalidade.
+- Salário, quando disponível.
+- Data de publicação, quando disponível.
+- Principais requisitos.
+- Score de compatibilidade.
+- Potencial de avanço.
+- Requisitos que o usuário possui.
+- Requisitos ausentes.
+- Link original da vaga.
+
+A interface deverá possuir ações:
+
+[ VER VAGA ]
+[ ADAPTAR CURRÍCULO ]
+[ SALVAR ]
+[ MARCAR COMO CANDIDATURA ]
+
+==================================================
+13. HISTÓRICO DAS VAGAS E CANDIDATURAS
+==================================================
+
+O usuário deverá conseguir acompanhar todas as oportunidades.
+
+Status:
+
+- Nova.
+- Visualizada.
+- Salva.
+- Interessado.
+- Candidatura enviada.
+- Entrevista.
+- Avançou.
+- Rejeitado.
+- Contratado.
+
+O sistema deverá impedir, sempre que possível, que a mesma vaga seja apresentada repetidamente.
+
+==================================================
+14. DASHBOARD DE CANDIDATURAS
+==================================================
+
+O sistema deverá apresentar um dashboard simples e visual.
+
+Exemplo:
+
+Candidaturas: 47
+Visualizadas: 31
+Entrevistas: 8
+Avanços: 5
+Contratações: 1
+
+Também deverá mostrar:
+
+- Taxa de resposta.
+- Taxa de entrevista.
+- Taxa de avanço.
+- Taxa de contratação.
+- Score médio das vagas.
+- Número de candidaturas por período.
+
+==================================================
+15. APRENDIZADO COM OS RESULTADOS
+==================================================
+
+O sistema deverá aprender com o histórico do usuário, independente da área.
+
+Exemplo:
+
+O usuário se candidata a:
+
+20 vagas na área A
+→ 0 entrevistas
+
+10 vagas na área B
+→ 4 entrevistas
+
+O sistema poderá identificar:
+
+"Vagas da área B estão gerando mais resultados para seu perfil."
+
+As recomendações futuras deverão ser ajustadas progressivamente.
+
+O sistema deverá considerar:
+
+- Vagas visualizadas.
+- Vagas salvas.
+- Candidaturas enviadas.
+- Entrevistas.
+- Rejeições.
+- Aprovações.
+- Competências/tecnologias.
+- Cargos.
+- Nível.
+- Modalidade.
+- Score das vagas.
+
+O sistema deverá explicar por que determinada recomendação está sendo priorizada.
+
+==================================================
+16. GRÁFICOS E INSIGHTS
+==================================================
+
+O sistema deverá apresentar gráficos fáceis de entender.
+
+Exemplos:
+
+- Candidaturas por mês.
+- Entrevistas por mês.
+- Score médio.
+- Competências mais solicitadas nas vagas buscadas.
+- Cargos com maior retorno.
+- Modalidades com maior retorno.
+- Empresas que mais responderam.
+- Evolução do currículo.
+- Evolução do score ATS.
+- Taxa de entrevista por faixa de score.
+
+Também deverá apresentar insights automáticos.
+
+Exemplo:
+
+"Você consegue mais entrevistas em vagas remotas na sua área principal."
+
+"Seu currículo possui forte compatibilidade com vagas de nível júnior/pleno."
+
+"A competência X aparece frequentemente nas vagas que você está buscando e ainda não está presente no seu perfil."
+
+==================================================
+17. RECOMENDAÇÕES DE APRENDIZADO
+==================================================
+
+Quando identificar uma competência ausente ou importante, o sistema poderá recomendar:
+
+- Cursos (priorizando opções gratuitas: YouTube, freeCodeCamp, documentação oficial, materiais abertos).
+- Documentações.
+- Projetos práticos.
+- Competências/tecnologias para estudar.
+- Exercícios.
+- Certificações (incluindo alternativas gratuitas quando existirem).
+
+Exemplo:
+
+"Você está perdendo aproximadamente 8% de compatibilidade em várias vagas por não demonstrar a competência X."
+
+"Recomendação: desenvolver um projeto/exemplo prático envolvendo X."
+
+==================================================
+18. ALERTAS AUTOMÁTICOS
+==================================================
+
+O sistema deverá permitir alertas de novas vagas.
+
+Exemplo:
+
+NOVA VAGA ENCONTRADA
+
+Cargo X
+Empresa Y
+Remoto
+
+Compatibilidade: 94%
+Potencial de avanço: Alto
+
+[ VER VAGA ]
+
+O usuário poderá escolher a frequência:
+
+- Imediatamente.
+- Diariamente.
+- Semanalmente.
+
+Canais possíveis (todos com opção gratuita):
+
+- E-mail (via serviço gratuito, ex.: Resend free tier ou SMTP de provedor gratuito).
+- Notificação no navegador (Web Push, gratuito e nativo).
+- Telegram (bot gratuito via Telegram Bot API).
+- Outros canais que sejam implementados posteriormente.
+
+==================================================
+19. FAVORITOS
+==================================================
+
+O usuário poderá salvar vagas.
+
+A área de favoritos deverá permitir:
+
+- Visualizar vaga.
+- Adaptar currículo.
+- Alterar status.
+- Remover dos favoritos.
+- Adicionar observações.
+
+==================================================
+20. SEGURANÇA E PRIVACIDADE
+==================================================
+
+O sistema deverá tratar currículo e dados pessoais como informações privadas.
+
+Deverá possuir:
+
+- Autenticação segura (hash de senha com bcrypt/argon2, JWT com expiração).
+- Controle de acesso.
+- Criptografia quando aplicável.
+- Proteção de arquivos (acesso restrito ao próprio usuário).
+- Exclusão de dados (conta e currículos) a pedido do usuário.
+- Controle de sessão.
+- Política de privacidade.
+- Consentimento para processamento dos dados (LGPD).
+
+==================================================
+21. ARQUITETURA SUGERIDA (100% GRATUITA)
+==================================================
+
+FRONTEND:
+- Next.js + TypeScript.
+- Interface responsiva.
+- Hospedagem: Vercel (free tier).
+
+BACKEND:
+- Python + FastAPI.
+- Hospedagem: Render free tier (ou Railway/Fly.io free tier como alternativa).
+
+BANCO DE DADOS:
+- PostgreSQL gerenciado gratuito: Neon (free tier, com branch/scaling automático) ou Supabase (free tier, já inclui auth e storage).
+- Alternativa ainda mais simples para MVP local: SQLite + Prisma/SQLAlchemy, com migração posterior para Postgres gerenciado.
+
+AUTENTICAÇÃO:
+- JWT próprio (email/senha) ou Supabase Auth (gratuito, já resolve cadastro, confirmação de e-mail e recuperação de senha).
+
+IA (100% gratuito via free tier):
+- Groq API (Llama 3.x / modelos open-weight) para análise de currículo, extração estruturada, matching semântico e geração de texto — free tier com limite de requisições generoso.
+- Embeddings: modelos open-source rodando via Groq/HuggingFace Inference API (free tier) ou sentence-transformers rodando localmente/no próprio backend (sem custo, sem depender de API paga como OpenAI Embeddings).
+- Sistema de pontuação (matching): combinação de similaridade de embeddings + regras estruturadas (comparação de listas de competências extraídas via LLM), evitando depender de APIs pagas.
+
+AUTOMAÇÃO:
+- n8n self-hosted (gratuito, sem limite, rodando em container próprio) OU cron jobs nativos do FastAPI (APScheduler) para busca periódica de vagas — evita depender do n8n cloud (que é pago acima do free tier).
+- Jobs agendados para busca periódica de novas vagas.
+
+DOCUMENTOS:
+- Parser de PDF: pdfplumber / PyPDF2 (gratuitos, Python).
+- Parser de DOCX: python-docx (gratuito).
+- Geração de PDF: reportlab ou WeasyPrint (gratuitos).
+- Geração de DOCX: python-docx (gratuito).
+
+NOTIFICAÇÕES (100% gratuitas):
+- E-mail: Resend (free tier ~3.000 e-mails/mês) ou SMTP gratuito (Gmail/Outlook com limite diário).
+- Telegram: Bot API (totalmente gratuita, sem limites práticos para uso pessoal).
+- Notificações web: Web Push API nativa (gratuita, sem serviço terceiro).
+
+BUSCA DE VAGAS (fontes gratuitas):
+- APIs públicas com free tier (ex.: agregadores que oferecem endpoint gratuito).
+- Feeds RSS de portais de emprego.
+- Scraping ético e leve de páginas públicas com Cheerio/BeautifulSoup, respeitando robots.txt e sem burlar proteções — mesma abordagem já usada no projeto de marketing de afiliados do usuário.
+
+==================================================
+22. BANCO DE DADOS — PRINCIPAIS ENTIDADES
+==================================================
+
+Usuários.
+
+Perfis profissionais.
+
+Currículos.
+
+Versões de currículo.
+
+Experiências.
+
+Formações.
+
+Competências.
+
+Vagas.
+
+Empresas.
+
+Matches.
+
+Candidaturas.
+
+Entrevistas.
+
+Favoritos.
+
+Histórico de status.
+
+Notificações.
+
+Resultados.
+
+Recomendações.
+
+Insights.
+
+==================================================
+23. ROADMAP DO PROJETO
+==================================================
+
+FASE 1 — MVP
+
+- Tela inicial.
+- Cadastro/login.
+- Upload de PDF/DOCX.
+- Extração do currículo.
+- Análise com IA.
+- Perfil profissional.
+- Busca de vagas.
+- Score de compatibilidade.
+- Link para candidatura.
+
+FASE 2 — INTELIGÊNCIA
+
+- Requisitos faltantes.
+- Score detalhado.
+- Filtros.
+- Histórico.
+- Favoritos.
+- Dashboard.
+- Adaptação de currículo.
+- Geração de PDF/DOCX.
+
+FASE 3 — PERSONALIZAÇÃO
+
+- Aprendizado com candidaturas.
+- Insights.
+- Probabilidade de avanço.
+- Recomendações personalizadas.
+- Recomendações de aprendizado.
+
+FASE 4 — AUTOMAÇÃO
+
+- Busca automática periódica.
+- Alertas.
+- Notificações.
+- Atualização automática do perfil.
+- Ranking personalizado de vagas.
+
+FASE 5 — EXTRAS (sugestões adicionais)
+
+- Geração de carta de apresentação (cover letter) personalizada por vaga.
+- Simulação de entrevista integrada (reaproveitando o motor do projeto AI Mock Interviewer já existente do usuário, usando as vagas salvas como contexto).
+- Análise comparativa do perfil do usuário com o "perfil médio" de quem foi contratado em vagas parecidas (quando houver dados suficientes).
+- Exportação do histórico de candidaturas em CSV/PDF.
+- Modo "kanban" visual para o funil de candidaturas (Nova → Candidatura → Entrevista → Resultado).
+- Extensão de navegador (opcional, futura) para marcar uma vaga vista em qualquer site como candidatura.
+
+==================================================
+24. PRINCIPAL DIFERENCIAL DO PRODUTO
+==================================================
+
+O sistema não deverá ser apenas um agregador de vagas.
+
+Ele deverá funcionar como um ASSISTENTE INTELIGENTE DE CARREIRA, útil para qualquer profissional, de qualquer área.
+
+Fluxo principal:
+
+CURRÍCULO
+↓
+ANÁLISE COM IA
+↓
+PERFIL PROFISSIONAL
+↓
+BUSCA DE VAGAS
+↓
+MATCHING
+↓
+SCORE
+↓
+IDENTIFICAÇÃO DOS GAPS
+↓
+ADAPTAÇÃO DO CURRÍCULO
+↓
+CANDIDATURA
+↓
+ACOMPANHAMENTO
+↓
+RESULTADO
+↓
+APRENDIZADO
+↓
+MELHORES RECOMENDAÇÕES
+
+O objetivo final é fazer com que o sistema fique cada vez mais personalizado para cada usuário e aumente a eficiência da busca por emprego — funcionando totalmente com serviços gratuitos, do MVP até a operação contínua.
+
+==================================================
+25. DESIGN SYSTEM E HERO SECTION (TELA INICIAL)
+==================================================
+
+Nome provisório da marca: **Rota** (pode ser renomeado — trocar apenas o wordmark e o texto do logo).
+Conceito visual: "diário de expedição de carreira" — a busca de emprego como uma jornada/trilha sendo mapeada, com o currículo revelando o caminho até a vaga certa. Mesma linguagem visual (cartografia, navegação) já usada em outros projetos do usuário (paleta navy + brass/gold, tipografia serifada + monoespaçada).
+
+Stack de implementação: **React 18 + TypeScript + Vite + Tailwind CSS + lucide-react** (integrar como o componente de Hero da tela inicial do Next.js do projeto — se o projeto principal for Next.js, adaptar o componente para Client Component, mantendo a mesma lógica).
+
+O elemento de assinatura é um **spotlight que segue o cursor e revela uma segunda camada de imagem** através de uma máscara circular suave sobreposta a uma imagem base — usado para simbolizar "revelar o caminho certo em meio à busca de vagas".
+
+--------------------------------------------------
+FONTES
+--------------------------------------------------
+Adicionar no topo do `src/index.css`, antes de `@tailwind base/components/utilities`:
+```css
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+* { font-family: 'Inter', sans-serif; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+.font-mono-brand { font-family: 'IBM Plex Mono', monospace; }
+```
+- Fonte de corpo/UI: **Inter**.
+- Fonte de destaque/wordmark: **Playfair Display, itálico**.
+- Fonte de dados/labels técnicos (ex.: badges de score, tags de tecnologia): **IBM Plex Mono**.
+
+--------------------------------------------------
+IMAGENS BASE (placeholders a substituir)
+--------------------------------------------------
+As URLs originais do prompt (imagens de geologia) não se aplicam a este projeto. Usar duas imagens temáticas de carreira/mapa/trilha no lugar de `BG_IMAGE_1` e `BG_IMAGE_2`:
+
+- `BG_IMAGE_1` (imagem base): uma cena escura estilo "mapa antigo/mesa de expedição" — ex.: mapa desenhado à mão, bússola, régua, sobre fundo escuro navy.
+- `BG_IMAGE_2` (imagem revelada pelo spotlight): a mesma composição, porém com a "rota" traçada/iluminada, simbolizando o caminho encontrado até a vaga ideal (ex.: linha de trilha destacada em brass/gold conectando pontos no mapa).
+
+Instrução para o Claude Code: gerar ou buscar duas imagens gratuitas (ex.: Unsplash/Pexels, uso livre) que sigam esse conceito, ou usar a skill de geração de imagem disponível no ambiente, mantendo a mesma composição/enquadramento nas duas (apenas a "revelação" muda), para o efeito de máscara funcionar bem.
+
+--------------------------------------------------
+PALETA DE CORES
+--------------------------------------------------
+- Fundo principal do hero: preto/navy escuro (`bg-black` ou navy `#0b1220`).
+- Cor de destaque (CTA, hover, glow): **brass/gold** — substituir o laranja `#e8702a`/`#d2611f` do prompt original por:
+  - Base: `#c9932e`
+  - Hover: `#b07d22`
+- Texto sobre o hero: branco/branco translúcido (`text-white`, `text-white/80`), mantendo os mesmos níveis de opacidade do prompt original.
+
+--------------------------------------------------
+LAYOUT E ESTRUTURA (adaptado do prompt original)
+--------------------------------------------------
+Wrapper raiz: `min-h-screen bg-white tracking-[-0.02em]`, inline `fontFamily: "'Inter', sans-serif"`.
+
+**Section** (`<section>`): `relative w-full overflow-hidden h-screen bg-black`, inline `style={{ height: '100dvh' }}`. Camadas, por z-index:
+1. **Imagem base** (`z-10`): `absolute inset-0 bg-center bg-cover bg-no-repeat`, background = `BG_IMAGE_1`.
+2. **Camada de revelação** (`z-30`): componente `RevealLayer` (ver mecânica abaixo) mostrando `BG_IMAGE_2`.
+3. **Título** (`z-50`): `absolute top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none`. Um `<h1>` com `text-white leading-[0.95]` contendo dois blocos:
+   - Linha 1: `block font-playfair italic font-normal text-5xl sm:text-7xl md:text-8xl`, inline `letterSpacing: '-0.05em'`, texto **"Sua próxima"**.
+   - Linha 2: `block font-normal text-5xl sm:text-7xl md:text-8xl -mt-1`, inline `letterSpacing: '-0.08em'`, texto **"rota começa aqui"**.
+4. **Parágrafo inferior-esquerdo** (`z-50`): `hidden sm:block absolute bottom-14 left-10 md:left-14 max-w-[260px]`. `<p className="text-sm text-white/80 leading-relaxed">` — "Cada candidatura é um passo mapeado: a IA analisa seu currículo e traça a rota até as vagas mais compatíveis com você."
+5. **Bloco inferior-direito** (`z-50`): `absolute bottom-10 sm:bottom-24 left-5 right-5 sm:left-auto sm:right-10 md:right-14 max-w-full sm:max-w-[260px] flex flex-col items-start gap-4 sm:gap-5`. Contém um `<p className="text-xs sm:text-sm text-white/80 leading-relaxed">` — "Anexe seu currículo e deixe a plataforma revelar o caminho: score de compatibilidade, gaps e adaptação automática para cada vaga." — e um botão **Começar Busca**: `bg-[#c9932e] hover:bg-[#b07d22] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#c9932e]/30`.
+
+--------------------------------------------------
+MECÂNICA DO SPOTLIGHT (núcleo do efeito — igual ao original)
+--------------------------------------------------
+No componente pai, definir `const SPOTLIGHT_R = 260;` e rastrear o mouse com suavização:
+- Refs: `mouse` (bruto), `smooth` (suavizado), `rafRef`; state `cursorPos` (inicial `{x:-999,y:-999}`).
+- Listener de `mousemove` armazena `e.clientX/clientY` bruto.
+- Loop de `requestAnimationFrame` interpola: `smooth.x += (mouse.x - smooth.x) * 0.1` (idem para y), depois `setCursorPos`. Remover listener e cancelar RAF ao desmontar.
+
+`RevealLayer({ image, cursorX, cursorY })`:
+- Contém um `<canvas>` oculto (`absolute inset-0 pointer-events-none`, `style={{display:'none'}}`) dimensionado com `window.innerWidth/Height` ao montar + no resize.
+- Uma `<div>` de revelação (`absolute inset-0 bg-center bg-cover bg-no-repeat z-30 pointer-events-none`) com a imagem revelada como background.
+- A cada render: limpar o canvas, construir um **gradiente radial** em `(cursorX, cursorY)` do raio 0 → `SPOTLIGHT_R` com os stops:
+  `0 → rgba(255,255,255,1)`, `0.4 → 1`, `0.6 → 0.75`, `0.75 → 0.4`, `0.88 → 0.12`, `1 → 0`.
+  Preencher um arco de raio `SPOTLIGHT_R` com esse gradiente. Depois `canvas.toDataURL()` e aplicar como `maskImage`/`webkitMaskImage` na div de revelação com `maskSize: '100% 100%'`. Isso faz a segunda imagem (o "caminho revelado") aparecer só dentro do círculo suave e brilhante que segue o cursor.
+
+--------------------------------------------------
+NAVEGAÇÃO (fixa, sobre o hero)
+--------------------------------------------------
+`<nav className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between p-4 sm:p-5">`:
+- **Esquerda**: um logo SVG inline (26×26, viewBox `0 0 256 256`, `fill="#ffffff"`, path `M 256 256 L 128 256 L 0 128 L 128 128 Z M 256 128 L 128 128 L 0 0 L 128 0 Z`) + wordmark `<span className="text-white text-2xl font-playfair italic">Rota</span>`.
+- **Pílula central** (`hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2 py-2 items-center gap-1`): botões **Vagas** (ativo: texto branco cheio), depois **Currículo, Dashboard, Planos, Sobre** (`text-white/80 ... hover:bg-white/20 hover:text-white transition-colors`, `px-4 py-1.5 rounded-full text-sm font-medium`).
+- **Direita (desktop)**: `hidden md:block bg-white text-gray-900 text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100` — **Criar Conta**.
+
+--------------------------------------------------
+ANIMAÇÕES (premium, ao carregar) — mesmas do prompt original
+--------------------------------------------------
+Adicionar ao `index.css`:
+```css
+@keyframes heroReveal { 0%{opacity:0;transform:translateY(28px);filter:blur(12px)} 100%{opacity:1;transform:translateY(0);filter:blur(0)} }
+@keyframes heroFadeUp { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+@keyframes heroZoom { 0%{transform:scale(1.12)} 100%{transform:scale(1)} }
+.hero-anim { opacity:0; animation-fill-mode:forwards; animation-timing-function:cubic-bezier(0.16,1,0.3,1); }
+.hero-reveal { animation-name:heroReveal; animation-duration:1.1s; }
+.hero-fade { animation-name:heroFadeUp; animation-duration:1s; }
+.hero-zoom { animation:heroZoom 1.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+@media (prefers-reduced-motion: reduce){ .hero-anim,.hero-zoom{ animation:none; opacity:1; } }
+```
+Aplicar:
+- Div da imagem base → adicionar `hero-zoom` (zoom-out lento estilo Ken Burns).
+- Título linha 1 → `hero-anim hero-reveal`, inline `animationDelay: '0.25s'`; linha 2 → igual com `'0.42s'` (efeito blur-rise, escalonado).
+- Wrapper do parágrafo inferior-esquerdo → `hero-anim hero-fade`, `animationDelay: '0.7s'`.
+- Wrapper do bloco inferior-direito → `hero-anim hero-fade`, `animationDelay: '0.85s'`.
+
+--------------------------------------------------
+RESPONSIVIDADE
+--------------------------------------------------
+- Título escala `text-5xl` → `sm:text-7xl` → `md:text-8xl`.
+- Pílula central de navegação e botão "Criar Conta" desktop ficam `hidden` abaixo de `md`; o menu hambúrguer mobile é `md:hidden`.
+- Parágrafo inferior-esquerdo é `hidden sm:block`; bloco inferior-direito é full-width no mobile (`left-5 right-5`) e ancorado à direita a partir de `sm`.
+- Usar `100dvh` para que a barra do navegador mobile não corte a seção.
+
+--------------------------------------------------
+COMO ESSE HERO SE CONECTA AO RESTANTE DO SISTEMA
+--------------------------------------------------
+- O botão **Começar Busca** deve levar para a tela de cadastro/login (seção 1).
+- O item de nav **Vagas** leva para a lista de vagas (seção 12); **Currículo** leva para o upload/anexo de currículo (seção 3); **Dashboard** leva para o dashboard de candidaturas (seção 14).
+- O restante das telas do sistema (perfil, análise de currículo, matching, dashboard) deve seguir a mesma paleta (navy + brass/gold), tipografia (Playfair Display para títulos de destaque, Inter para corpo, IBM Plex Mono para badges de score/compatibilidade — ex.: "92%" em mono reforça a sensação de "instrumento de medição/bússola"), mantendo a identidade visual coesa em toda a plataforma, e não apenas na tela inicial.
