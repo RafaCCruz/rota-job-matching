@@ -16,8 +16,14 @@ export async function uploadResumeAction(formData: FormData) {
     return { error: "Formato não suportado. Envie PDF ou DOCX." };
   }
   const buffer = Buffer.from(await file.arrayBuffer());
-  const text = await parseResumeFile(buffer, file.type);
-  const storagePath = `${user.id}/${Date.now()}-${file.name}`;
+  let text: string;
+  try {
+    text = await parseResumeFile(buffer, file.type);
+  } catch {
+    return { error: "Arquivo inválido ou corrompido. Envie um PDF ou DOCX válido." };
+  }
+  const safeName = file.name.replace(/[/\\]/g, "-").replace(/\.\./g, "").replace(/[\x00-\x1f]/g, "").trim();
+  const storagePath = `${user.id}/${Date.now()}-${safeName}`;
   const { error: uploadError } = await supabase.storage.from("resumes").upload(storagePath, buffer, { contentType: file.type });
   if (uploadError) return { error: "Falha ao salvar arquivo: " + uploadError.message };
   const { data: inserted, error: dbError } = await supabase.from("resumes").insert({
