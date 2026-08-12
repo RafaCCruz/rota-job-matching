@@ -125,7 +125,7 @@ export default async function DashboardPage() {
             </div>
           ) : null}
 
-          <div id="upload" className="scroll-mt-24"><DashboardUpload /></div>
+          <div id="upload" className="scroll-mt-24"><DashboardUpload resumes={data.resumes} analyses={data.analyses} /></div>
         </>
       )}
     </div>

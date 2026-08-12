@@ -1,26 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { uploadResumeAction } from "@/lib/resume-actions";
 import type { Resume, ResumeAnalysis } from "@/lib/types";
 
-export default function DashboardUpload() {
+export default function DashboardUpload({ resumes, analyses }: { resumes: Resume[]; analyses: ResumeAnalysis[] }) {
   const router = useRouter();
   const [message, setMessage] = useState<{ error?: string; ok?: string }>({});
   const [uploading, setUploading] = useState(false);
-  const [resumes, setResumes] = useState<Resume[]>([]);
-  const [analyses, setAnalyses] = useState<ResumeAnalysis[]>([]);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.from("resumes").select("*").order("created_at", { ascending: false }).then(({ data, error }) => {
-      if (!error && data) setResumes(data as Resume[]);
-    });
-    supabase.from("resume_analyses").select("resume_id, ats_score").order("created_at", { ascending: false }).then(({ data, error }) => {
-      if (!error && data) setAnalyses(data as ResumeAnalysis[]);
-    });
-  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,10 +25,8 @@ export default function DashboardUpload() {
     }
     setMessage({ ok: "Currículo enviado com sucesso." });
     setUploading(false);
-    const supabase = createClient();
-    supabase.from("resumes").select("*").order("created_at", { ascending: false }).then(({ data, error }) => {
-      if (!error && data) setResumes(data as Resume[]);
-    });
+    // Fonte única de verdade: a página server (getDashboardData). O refresh re-renderiza
+    // o overview + esta lista; nada de refetch client paralelo.
     router.refresh();
   }
 
