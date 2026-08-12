@@ -13,6 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Link href="/dashboard" className="font-playfair text-xl font-semibold italic text-[#0b1220]">Rota</Link>
           <nav className="flex items-center gap-6 text-sm font-medium text-gray-600">
             <Link href="/vagas" className="hover:text-[#0b1220]">Vagas</Link>
+            <Link href="/favorites" className="hover:text-[#0b1220]">Favoritos</Link>
             <Link href="/dashboard" className="text-[#c9932e]">Currículo</Link>
             <Link href="/dashboard" className="hover:text-[#0b1220]">Dashboard</Link>
           </nav>

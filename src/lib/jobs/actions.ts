@@ -38,6 +38,7 @@ export interface JobWithMatch {
   published_at: string | null;
   description: string | null;
   job_matches: Array<{ score: number; breakdown: Record<string, number>; has_skills: string[]; missing_skills: string[]; suggestions: Array<{ text: string; impact: string }> }>;
+  saved_jobs: Array<{ status: string }> | null;
 }
 
 export async function getUserJobs() {
@@ -48,9 +49,10 @@ export async function getUserJobs() {
   const { data } = await supabase
     .from("jobs")
     .select(
-      "id, title, company, location, work_type, salary_min, salary_max, currency, url, published_at, description, job_matches(score, breakdown, has_skills, missing_skills, suggestions)"
+      "id, title, company, location, work_type, salary_min, salary_max, currency, url, published_at, description, job_matches(score, breakdown, has_skills, missing_skills, suggestions), saved_jobs(status)"
     )
     .eq("job_matches.user_id", user.id)
+    .eq("saved_jobs.user_id", user.id)
     .order("published_at", { ascending: false })
     .limit(50);
   return (data ?? []) as JobWithMatch[];

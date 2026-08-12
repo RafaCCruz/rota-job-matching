@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { fetchAndStoreJobsAction, getUserJobs, JobWithMatch } from "@/lib/jobs/actions";
+import { saveJobAction, markAppliedAction } from "@/lib/saved-actions";
 
 function formatSalary(job: JobWithMatch): string {
   const { salary_min, salary_max, currency } = job;
@@ -118,10 +120,13 @@ function MatchDetails({ job }: { job: JobWithMatch }) {
 }
 
 function JobRow({ job, onScore }: { job: JobWithMatch; onScore: (jobId: string) => Promise<string | null> }) {
+  const router = useRouter();
   const match = job.job_matches && job.job_matches.length > 0 ? job.job_matches[0] : null;
   const missingSkills = match?.missing_skills ?? [];
+  const savedStatus = job.saved_jobs && job.saved_jobs.length > 0 ? job.saved_jobs[0].status : null;
   const [scoring, setScoring] = useState(false);
   const [matchError, setMatchError] = useState<string | null>(null);
+  const [savedError, setSavedError] = useState<string | null>(null);
 
   async function handleScore() {
     setScoring(true);
@@ -129,6 +134,13 @@ function JobRow({ job, onScore }: { job: JobWithMatch; onScore: (jobId: string) 
     const err = await onScore(job.id);
     if (err) setMatchError(err);
     setScoring(false);
+  }
+
+  async function handleSaved(action: (jobId: string) => Promise<{ ok?: boolean; error?: string }>) {
+    setSavedError(null);
+    const r = await action(job.id);
+    if (r.error) setSavedError(r.error);
+    else router.refresh();
   }
 
   return (
@@ -175,15 +187,45 @@ function JobRow({ job, onScore }: { job: JobWithMatch; onScore: (jobId: string) 
             {scoring ? "Calculando..." : "Calcular score"}
           </button>
         ) : null}
-        {/* Ligados na Task 11 */}
-        <button type="button" disabled className="cursor-not-allowed rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-400">
-          Salvar
-        </button>
-        <button type="button" disabled className="cursor-not-allowed rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-400">
-          Marcar como candidatura
-        </button>
+        {savedStatus ? (
+          <button
+            type="button"
+            disabled
+            className="cursor-not-allowed rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm font-medium text-green-700"
+          >
+            Salva ✓
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void handleSaved(saveJobAction)}
+            disabled={savedStatus !== null}
+            className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-[#c9932e] hover:text-[#c9932e] disabled:opacity-50"
+          >
+            Salvar
+          </button>
+        )}
+        {savedStatus === "candidatura enviada" ? (
+          <button
+            type="button"
+            disabled
+            className="cursor-not-allowed rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm font-medium text-green-700"
+          >
+            Candidatura enviada ✓
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void handleSaved(markAppliedAction)}
+            disabled={savedStatus !== null}
+            className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:border-[#c9932e] hover:text-[#c9932e] disabled:opacity-50"
+          >
+            Marcar como candidatura
+          </button>
+        )}
       </div>
       {matchError ? <p className="mt-3 text-sm text-red-600">{matchError}</p> : null}
+      {savedError ? <p className="mt-3 text-sm text-red-600">{savedError}</p> : null}
       <MatchDetails job={job} />
     </div>
   );
