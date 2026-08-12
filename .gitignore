@@ -23,3 +23,5 @@ supabase/.branches/
 .DS_Store
 
 tsconfig.tsbuildinfo
+.vercel
+.env*

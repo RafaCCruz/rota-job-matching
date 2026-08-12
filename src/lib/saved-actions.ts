@@ -10,7 +10,7 @@ export async function saveJobAction(jobId: string) {
   if (!user) return { error: "Não autenticado." };
   const { error } = await supabase.from("saved_jobs").upsert({ user_id: user.id, job_id: jobId, status: "salva" }, { onConflict: "user_id,job_id" });
   if (error) return { error: error.message };
-  revalidatePath("/vagas"); revalidatePath("/favorites");
+  revalidatePath("/jobs"); revalidatePath("/favorites");
   return { ok: true };
 }
 
@@ -20,7 +20,7 @@ export async function markAppliedAction(jobId: string) {
   if (!user) return { error: "Não autenticado." };
   const { error } = await supabase.from("saved_jobs").upsert({ user_id: user.id, job_id: jobId, status: "candidatura enviada" }, { onConflict: "user_id,job_id" });
   if (error) return { error: error.message };
-  revalidatePath("/vagas"); revalidatePath("/favorites");
+  revalidatePath("/jobs"); revalidatePath("/favorites");
   return { ok: true };
 }
 

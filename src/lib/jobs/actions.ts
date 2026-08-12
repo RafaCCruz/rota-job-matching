@@ -21,7 +21,7 @@ export async function fetchAndStoreJobsAction(formData: FormData) {
   if (error) return { error: error.message };
   const { count, error: countError } = await supabase.from("jobs").select("id", { count: "exact", head: true });
   if (countError) return { error: countError.message };
-  revalidatePath("/vagas");
+  revalidatePath("/jobs");
   return { ok: true, count: count ?? 0 };
 }
 

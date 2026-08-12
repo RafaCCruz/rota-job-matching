@@ -57,7 +57,7 @@ export default async function DashboardPage() {
               ))}
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <Link href="/vagas" className="rounded-full bg-[#c9932e] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#b07d22]">
+              <Link href="/jobs" className="rounded-full bg-[#c9932e] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#b07d22]">
                 Buscar vagas
               </Link>
               <Link href="/favorites" className="rounded-full border border-white/30 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10">
@@ -118,7 +118,7 @@ export default async function DashboardPage() {
                 Suas vagas salvas ainda não têm score de match. Acesse a página de vagas e use &quot;Calcular score&quot; para ver a aderência de cada oportunidade.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <Link href="/vagas" className="rounded-full bg-[#c9932e] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#b07d22]">
+                <Link href="/jobs" className="rounded-full bg-[#c9932e] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#b07d22]">
                   Calcular score das vagas
                 </Link>
               </div>
