@@ -40,6 +40,8 @@ export async function forgotPasswordAction(formData: FormData) {
 export async function updatePasswordAction(formData: FormData) {
   const supabase = await createServerClientSupabase();
   const password = String(formData.get("password"));
+  // Form de /auth/update-password envia "confirm" (validação no client); o server o ignora.
+  // Não checa sessão: updateUser exige sessão; recovery via verifyOtp já logou o usuário.
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: error.message };
   redirect("/dashboard");

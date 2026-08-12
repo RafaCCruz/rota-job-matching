@@ -73,10 +73,11 @@ export async function getSavedJobs() {
   const supabase = await createServerClientSupabase();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
+  // Sem .eq em job_matches.user_id: RLS já escopa; join filtraria fora vagas salvas
+  // sem score calculado ainda (mesmo bug corrigido no getUserJobs de /jobs).
   const { data } = await supabase
     .from("saved_jobs")
     .select("id, status, notes, updated_at, job_id, jobs(id, title, company, location, work_type, salary_min, salary_max, currency, url), job_matches(score)")
-    .eq("job_matches.user_id", user.id)
     .order("updated_at", { ascending: false });
   return (data ?? []) as unknown as SavedJob[];
 }

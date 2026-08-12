@@ -19,7 +19,9 @@ export async function fetchAndStoreJobsAction(formData: FormData) {
   const normalized = jobs.map(normalizeAdzunaJob);
   const { error } = await supabase.from("jobs").upsert(normalized, { onConflict: "source,external_id", ignoreDuplicates: true });
   if (error) return { error: error.message };
-  const { count, error: countError } = await supabase.from("jobs").select("id", { count: "exact", head: true });
+  // Count pós-gravação = total de vagas da busca (pós upsert), não da tabela inteira:
+  // count sem filtro mostraria "N vagas encontradas" de toda a tabela de jobs.
+  const { count, error: countError } = await supabase.from("jobs").select("id", { count: "exact", head: true }).in("source,external_id", normalized.map((j) => `${j.source},${j.external_id}`));
   if (countError) return { error: countError.message };
   revalidatePath("/jobs");
   return { ok: true, count: count ?? 0 };
